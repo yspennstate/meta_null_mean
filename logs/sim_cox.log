@@ -1,0 +1,42 @@
+COX one group: groups 1, events 750, frequency 0.02, replicates 8000
+   formula for inverse variance +0.0000; for fixed null weights -0.0885; for score, size-weighted Wald Z and pooled fit +0.0000
+   inverse variance       mean +0.0006 (0.0112)  minus score +0.0004 (0.0001)  hits +61 -17
+   fixed null weights     mean -0.0749 (0.0115)  minus score -0.0751 (0.0015)  hits +19 -100
+   size weighted Wald Z   mean +0.0006 (0.0112)  minus score +0.0004 (0.0001)  hits +61 -17
+   pooled stratified Wald mean +0.0006 (0.0112)  minus score +0.0004 (0.0001)  hits +61 -17
+   stratified score       mean +0.0002 (0.0113)  minus score +0.0000 (0.0000)  hits +65 -19
+COX two groups: groups 2, events 750, frequency 0.02, replicates 8000
+   formula for inverse variance +0.0885; for fixed null weights -0.1771; for score, size-weighted Wald Z and pooled fit +0.0000
+   inverse variance       mean +0.0946 (0.0111)  minus score +0.0934 (0.0015)  hits +68 -16
+   fixed null weights     mean -0.1388 (0.0117)  minus score -0.1400 (0.0023)  hits +17 -135
+   size weighted Wald Z   mean +0.0189 (0.0110)  minus score +0.0177 (0.0007)  hits +58 -23
+   pooled stratified Wald mean +0.0017 (0.0110)  minus score +0.0004 (0.0001)  hits +59 -24
+   stratified score       mean +0.0013 (0.0111)  minus score +0.0000 (0.0000)  hits +60 -26
+COX five equal: groups 5, events 750, frequency 0.02, replicates 8000
+   formula for inverse variance +0.3541; for fixed null weights -0.4426; for score, size-weighted Wald Z and pooled fit +0.0000
+   inverse variance       mean +0.3830 (0.0112)  minus score +0.3742 (0.0031)  hits +136 -4
+   fixed null weights     mean -0.3302 (0.0128)  minus score -0.3390 (0.0044)  hits +14 -278
+   size weighted Wald Z   mean +0.0993 (0.0110)  minus score +0.0905 (0.0019)  hits +62 -11
+   pooled stratified Wald mean +0.0092 (0.0112)  minus score +0.0004 (0.0001)  hits +52 -24
+   stratified score       mean +0.0088 (0.0112)  minus score +0.0000 (0.0000)  hits +53 -25
+COX ten equal: groups 10, events 1500, frequency 0.02, replicates 8000
+   formula for inverse variance +0.5634; for fixed null weights -0.6260; for score, size-weighted Wald Z and pooled fit +0.0000
+   inverse variance       mean +0.5847 (0.0111)  minus score +0.5883 (0.0033)  hits +226 -2
+   fixed null weights     mean -0.4737 (0.0127)  minus score -0.4701 (0.0044)  hits +15 -297
+   size weighted Wald Z   mean +0.1343 (0.0110)  minus score +0.1379 (0.0019)  hits +66 -10
+   pooled stratified Wald mean -0.0035 (0.0112)  minus score +0.0001 (0.0000)  hits +53 -24
+   stratified score       mean -0.0036 (0.0112)  minus score +0.0000 (0.0000)  hits +54 -27
+COX five unequal: groups 5, events 750, frequency 0.02, replicates 8000
+   formula for inverse variance +0.3541; for fixed null weights -0.4426; for score, size-weighted Wald Z and pooled fit +0.0000
+   inverse variance       mean +0.3929 (0.0111)  minus score +0.3861 (0.0029)  hits +130 -3
+   fixed null weights     mean -0.1237 (0.0119)  minus score -0.1305 (0.0038)  hits +21 -142
+   size weighted Wald Z   mean +0.1798 (0.0110)  minus score +0.1730 (0.0023)  hits +75 -6
+   pooled stratified Wald mean +0.0072 (0.0112)  minus score +0.0004 (0.0001)  hits +51 -20
+   stratified score       mean +0.0068 (0.0112)  minus score +0.0000 (0.0000)  hits +55 -24
+COX five equal, common allele: groups 5, events 750, frequency 0.3, replicates 8000
+   formula for inverse variance +0.0451; for fixed null weights -0.0563; for score, size-weighted Wald Z and pooled fit +0.0000
+   inverse variance       mean +0.0441 (0.0112)  minus score +0.0448 (0.0004)  hits +42 -43
+   fixed null weights     mean -0.0388 (0.0114)  minus score -0.0380 (0.0010)  hits +34 -64
+   size weighted Wald Z   mean +0.0078 (0.0113)  minus score +0.0085 (0.0005)  hits +39 -48
+   pooled stratified Wald mean -0.0008 (0.0113)  minus score +0.0000 (0.0000)  hits +39 -45
+   stratified score       mean -0.0008 (0.0113)  minus score +0.0000 (0.0000)  hits +39 -45

@@ -1,0 +1,28 @@
+summary_stats/mortalityGWAS_summaryStats.txt markers 7313918 distinct N 451
+  N=5744: markers 5575328, mean Z +0.1564
+  N=5564: markers 81999, mean Z +0.3071
+  N=1790: markers 80177, mean Z +0.1103
+  N=4123: markers 79090, mean Z -0.0328
+  N=2729: markers 77257, mean Z +0.1759
+  N=2918: markers 73591, mean Z +0.1824
+  N=5459: markers 71387, mean Z +0.3106
+  N=3203: markers 52487, mean Z +0.1937
+  by minor-allele frequency at N=5744:
+    0.01-0.05: markers 921881, mean Z +0.3891, Z>2.576 14621, Z<-2.576 727
+    0.05-0.10: markers 872139, mean Z +0.2404, Z>2.576 8337, Z<-2.576 1314
+    0.10-0.30: markers 2163984, mean Z +0.1172, Z>2.576 14919, Z<-2.576 6435
+    0.30-0.50: markers 1617324, mean Z +0.0310, Z>2.576 8984, Z<-2.576 7600
+summary_stats/HY3GWAS_summaryStats.txt markers 6549622 distinct N 70
+  N=3331: markers 5701745, mean Z +0.1186
+  N=2980: markers 144573, mean Z +0.1836
+  N=3092: markers 101744, mean Z +0.2944
+  N=1992: markers 86089, mean Z +0.0784
+  N=2600: markers 65970, mean Z +0.1971
+  N=1690: markers 65487, mean Z +0.2785
+  N=2962: markers 56707, mean Z +0.2812
+  N=2611: markers 36925, mean Z +0.2726
+  by minor-allele frequency at N=3331:
+    0.01-0.05: markers 1087223, mean Z +0.3054, Z>2.576 15578, Z<-2.576 870
+    0.05-0.10: markers 875226, mean Z +0.1645, Z>2.576 7933, Z<-2.576 1994
+    0.10-0.30: markers 2137529, mean Z +0.0711, Z>2.576 13579, Z<-2.576 7226
+    0.30-0.50: markers 1601767, mean Z +0.0299, Z>2.576 9616, Z<-2.576 6993

@@ -1,0 +1,24 @@
+EVENT FRACTION 0.25: gamma 0.1824. Predicted minus score: inverse variance +0.1377; fixed null weights -0.1156 (rare-event formula would give -0.1721); predicted mean of the score itself +0.0063
+COX event fraction 0.25: groups 5, events 750, frequency 0.1, replicates 8000
+   formula for inverse variance +0.1377; for fixed null weights -0.1721; for score, size-weighted Wald Z and pooled fit +0.0000
+   inverse variance       mean +0.1448 (0.0112)  minus score +0.1378 (0.0011)  hits +57 -26
+   fixed null weights     mean -0.1116 (0.0115)  minus score -0.1187 (0.0016)  hits +24 -95
+   size weighted Wald Z   mean +0.0329 (0.0112)  minus score +0.0258 (0.0007)  hits +42 -31
+   pooled stratified Wald mean +0.0071 (0.0112)  minus score +0.0000 (0.0000)  hits +39 -32
+   stratified score       mean +0.0071 (0.0112)  minus score +0.0000 (0.0000)  hits +40 -32
+EVENT FRACTION 0.6: gamma 0.5123. Predicted minus score: inverse variance +0.0889; fixed null weights -0.0087 (rare-event formula would give -0.1111); predicted mean of the score itself +0.0114
+COX event fraction 0.6: groups 5, events 1800, frequency 0.1, replicates 8000
+   formula for inverse variance +0.0889; for fixed null weights -0.1111; for score, size-weighted Wald Z and pooled fit +0.0000
+   inverse variance       mean +0.1010 (0.0113)  minus score +0.0876 (0.0007)  hits +70 -42
+   fixed null weights     mean +0.0036 (0.0115)  minus score -0.0098 (0.0011)  hits +55 -59
+   size weighted Wald Z   mean +0.0578 (0.0114)  minus score +0.0444 (0.0006)  hits +65 -45
+   pooled stratified Wald mean +0.0134 (0.0113)  minus score -0.0000 (0.0000)  hits +58 -50
+   stratified score       mean +0.0134 (0.0113)  minus score +0.0000 (0.0000)  hits +58 -50
+EVENT FRACTION 0.9: gamma 0.8889. Predicted minus score: inverse variance +0.0726; fixed null weights +0.0544 (rare-event formula would give -0.0907); predicted mean of the score itself +0.0161
+COX event fraction 0.9: groups 5, events 2700, frequency 0.1, replicates 8000
+   formula for inverse variance +0.0726; for fixed null weights -0.0907; for score, size-weighted Wald Z and pooled fit +0.0000
+   inverse variance       mean +0.1001 (0.0112)  minus score +0.0707 (0.0006)  hits +45 -25
+   fixed null weights     mean +0.0795 (0.0114)  minus score +0.0501 (0.0011)  hits +49 -34
+   size weighted Wald Z   mean +0.0905 (0.0112)  minus score +0.0611 (0.0007)  hits +43 -26
+   pooled stratified Wald mean +0.0294 (0.0112)  minus score -0.0000 (0.0000)  hits +38 -30
+   stratified score       mean +0.0294 (0.0112)  minus score +0.0000 (0.0000)  hits +38 -31

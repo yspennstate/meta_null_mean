@@ -1,0 +1,2 @@
+mortality all markers n=6751557 chromosomes=22 slope_within 0.880 (se 0.028) meanZ +0.1700 (se 0.0033) meanx0 +0.1732 meanZ-meanx0 -0.0032 (se 0.0032)
+mortality maf>=0.05 n=5122295 chromosomes=22 slope_within 0.768 (se 0.074) meanZ +0.1085 (se 0.0032) meanx0 +0.1132 meanZ-meanx0 -0.0047 (se 0.0032)

@@ -1,0 +1,4 @@
+PATHWISE five groups of 600, frequency 0.1: mean difference +0.1363 (predictor +0.1359); rms difference 0.1668, rms after subtracting predictor 0.0163; correlation 0.9855; slope 1.003
+PATHWISE ten groups of 600, frequency 0.1: mean difference +0.2190 (predictor +0.2180); rms difference 0.2430, rms after subtracting predictor 0.0190; correlation 0.9836; slope 1.009
+PATHWISE five groups of 2400, frequency 0.1: mean difference +0.0685 (predictor +0.0684); rms difference 0.0843, rms after subtracting predictor 0.0040; correlation 0.9967; slope 1.003
+PATHWISE five groups of 600, rare allele, frequency 0.02: mean difference +0.3762 (predictor +0.3325); rms difference 0.4684, rms after subtracting predictor 0.1476; correlation 0.8655; slope 1.081

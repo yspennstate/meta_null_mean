@@ -1,0 +1,65 @@
+LOGISTIC five groups of 2000, case fraction 0.1, frequency 0.1: replicates 1000000, mean Q 3.966; predicted score mean +0.0000 in every bin
+   Q   0.681  score +0.0005 (0.0032) predicted +0.0000   inverse variance +0.0177 (0.0032) predicted +0.0171
+   Q   1.367  score -0.0038 (0.0032) predicted +0.0000   inverse variance +0.0309 (0.0032) predicted +0.0344
+   Q   1.925  score -0.0003 (0.0032) predicted +0.0000   inverse variance +0.0484 (0.0032) predicted +0.0484
+   Q   2.470  score -0.0024 (0.0032) predicted +0.0000   inverse variance +0.0603 (0.0031) predicted +0.0621
+   Q   3.043  score -0.0025 (0.0032) predicted +0.0000   inverse variance +0.0749 (0.0031) predicted +0.0765
+   Q   3.676  score +0.0017 (0.0032) predicted +0.0000   inverse variance +0.0953 (0.0031) predicted +0.0924
+   Q   4.418  score +0.0024 (0.0032) predicted +0.0000   inverse variance +0.1151 (0.0031) predicted +0.1111
+   Q   5.356  score +0.0013 (0.0032) predicted +0.0000   inverse variance +0.1383 (0.0031) predicted +0.1347
+   Q   6.715  score +0.0008 (0.0031) predicted +0.0000   inverse variance +0.1731 (0.0031) predicted +0.1688
+   Q  10.006  score +0.0068 (0.0032) predicted +0.0000   inverse variance +0.2644 (0.0031) predicted +0.2516
+   slope of score on r*Q/(2 sqrt S): +0.042 (0.014), predicted 0
+   slope of inverse variance on r*Q/(2 sqrt S): +1.067 (0.014), predicted 1
+COX ten groups of 600, event fraction 0.6, gamma 0.512: replicates 25000, mean Q 8.975; predicted score mean +0.0080 in every bin
+   Q   3.164  score +0.0574 (0.0201) predicted +0.0080   inverse variance +0.1067 (0.0201) predicted +0.0578
+   Q   4.799  score -0.0076 (0.0202) predicted +0.0080   inverse variance +0.0670 (0.0201) predicted +0.0835
+   Q   5.913  score +0.0193 (0.0200) predicted +0.0080   inverse variance +0.1113 (0.0200) predicted +0.1010
+   Q   6.888  score +0.0325 (0.0194) predicted +0.0080   inverse variance +0.1394 (0.0193) predicted +0.1163
+   Q   7.860  score +0.0355 (0.0202) predicted +0.0080   inverse variance +0.1577 (0.0202) predicted +0.1316
+   Q   8.867  score +0.0387 (0.0203) predicted +0.0080   inverse variance +0.1765 (0.0202) predicted +0.1474
+   Q   9.998  score +0.0221 (0.0199) predicted +0.0080   inverse variance +0.1775 (0.0198) predicted +0.1652
+   Q  11.343  score -0.0275 (0.0201) predicted +0.0080   inverse variance +0.1484 (0.0201) predicted +0.1863
+   Q  13.253  score +0.0032 (0.0199) predicted +0.0080   inverse variance +0.2085 (0.0199) predicted +0.2163
+   Q  17.666  score +0.0260 (0.0205) predicted +0.0080   inverse variance +0.2990 (0.0204) predicted +0.2856
+   slope of score on r*Q/(2 sqrt S): -0.099 (0.096), predicted 0
+   slope of inverse variance on r*Q/(2 sqrt S): +0.883 (0.096), predicted 1
+COX ten groups of 600, event fraction 0.6, gamma 0.512: replicates 50000, mean Q 9.023; predicted score mean +0.0080 in every bin
+   Q   3.220  score +0.0327 (0.0141) predicted +0.0080   inverse variance +0.0828 (0.0141) predicted +0.0586
+   Q   4.846  score +0.0012 (0.0143) predicted +0.0080   inverse variance +0.0765 (0.0143) predicted +0.0842
+   Q   5.937  score +0.0097 (0.0140) predicted +0.0080   inverse variance +0.1021 (0.0140) predicted +0.1013
+   Q   6.917  score +0.0433 (0.0139) predicted +0.0080   inverse variance +0.1506 (0.0139) predicted +0.1167
+   Q   7.877  score +0.0554 (0.0142) predicted +0.0080   inverse variance +0.1779 (0.0142) predicted +0.1318
+   Q   8.901  score +0.0315 (0.0142) predicted +0.0080   inverse variance +0.1698 (0.0142) predicted +0.1479
+   Q  10.036  score +0.0077 (0.0140) predicted +0.0080   inverse variance +0.1637 (0.0140) predicted +0.1657
+   Q  11.396  score -0.0061 (0.0142) predicted +0.0080   inverse variance +0.1709 (0.0142) predicted +0.1871
+   Q  13.315  score +0.0064 (0.0140) predicted +0.0080   inverse variance +0.2128 (0.0139) predicted +0.2173
+   Q  17.787  score +0.0248 (0.0144) predicted +0.0080   inverse variance +0.2998 (0.0144) predicted +0.2875
+   slope of score on r*Q/(2 sqrt S): -0.045 (0.067), predicted 0
+   slope of inverse variance on r*Q/(2 sqrt S): +0.938 (0.067), predicted 1
+COX ten groups of 600, event fraction 0.6, gamma 0.512: replicates 75000, mean Q 9.016; predicted score mean +0.0080 in every bin
+   Q   3.206  score +0.0216 (0.0115) predicted +0.0080   inverse variance +0.0715 (0.0115) predicted +0.0584
+   Q   4.841  score +0.0017 (0.0117) predicted +0.0080   inverse variance +0.0769 (0.0117) predicted +0.0841
+   Q   5.936  score +0.0194 (0.0115) predicted +0.0080   inverse variance +0.1118 (0.0115) predicted +0.1013
+   Q   6.918  score +0.0286 (0.0114) predicted +0.0080   inverse variance +0.1359 (0.0114) predicted +0.1168
+   Q   7.877  score +0.0435 (0.0115) predicted +0.0080   inverse variance +0.1660 (0.0115) predicted +0.1318
+   Q   8.895  score +0.0074 (0.0116) predicted +0.0080   inverse variance +0.1457 (0.0116) predicted +0.1478
+   Q  10.028  score +0.0140 (0.0115) predicted +0.0080   inverse variance +0.1699 (0.0115) predicted +0.1656
+   Q  11.398  score +0.0053 (0.0116) predicted +0.0080   inverse variance +0.1823 (0.0115) predicted +0.1872
+   Q  13.321  score +0.0079 (0.0115) predicted +0.0080   inverse variance +0.2143 (0.0114) predicted +0.2174
+   Q  17.737  score +0.0104 (0.0118) predicted +0.0080   inverse variance +0.2848 (0.0118) predicted +0.2868
+   slope of score on r*Q/(2 sqrt S): -0.053 (0.055), predicted 0
+   slope of inverse variance on r*Q/(2 sqrt S): +0.930 (0.055), predicted 1
+COX ten groups of 600, event fraction 0.6, gamma 0.512: replicates 100000, mean Q 9.007; predicted score mean +0.0080 in every bin
+   Q   3.199  score +0.0179 (0.0100) predicted +0.0080   inverse variance +0.0677 (0.0100) predicted +0.0583
+   Q   4.833  score +0.0108 (0.0101) predicted +0.0080   inverse variance +0.0859 (0.0100) predicted +0.0840
+   Q   5.923  score +0.0166 (0.0100) predicted +0.0080   inverse variance +0.1087 (0.0100) predicted +0.1011
+   Q   6.906  score +0.0172 (0.0100) predicted +0.0080   inverse variance +0.1245 (0.0100) predicted +0.1166
+   Q   7.859  score +0.0319 (0.0100) predicted +0.0080   inverse variance +0.1541 (0.0100) predicted +0.1315
+   Q   8.871  score +0.0115 (0.0101) predicted +0.0080   inverse variance +0.1495 (0.0100) predicted +0.1474
+   Q  10.016  score +0.0207 (0.0100) predicted +0.0080   inverse variance +0.1764 (0.0100) predicted +0.1654
+   Q  11.397  score +0.0066 (0.0100) predicted +0.0080   inverse variance +0.1837 (0.0100) predicted +0.1871
+   Q  13.328  score +0.0068 (0.0099) predicted +0.0080   inverse variance +0.2135 (0.0099) predicted +0.2175
+   Q  17.740  score +0.0014 (0.0102) predicted +0.0080   inverse variance +0.2760 (0.0101) predicted +0.2868
+   slope of score on r*Q/(2 sqrt S): -0.073 (0.048), predicted 0
+   slope of inverse variance on r*Q/(2 sqrt S): +0.911 (0.048), predicted 1

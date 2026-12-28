@@ -1,0 +1,26 @@
+motor: K=5 D=753 markers 5701745, observed mean Z +0.1186, formula +0.1210
+   mean p 0.0137: markers    41767 observed +0.512 formula +0.432
+   mean p 0.0176: markers   157128 observed +0.393 formula +0.379
+   mean p 0.0248: markers   353432 observed +0.324 formula +0.317
+   mean p 0.0371: markers   420149 observed +0.267 formula +0.254
+   mean p 0.0546: markers   423035 observed +0.188 formula +0.203
+   mean p 0.0793: markers   492746 observed +0.156 formula +0.161
+   mean p 0.1168: markers   606378 observed +0.112 formula +0.124
+   mean p 0.1739: markers   774463 observed +0.073 formula +0.089
+   mean p 0.2538: markers   830880 observed +0.046 formula +0.059
+   mean p 0.3494: markers   827035 observed +0.046 formula +0.033
+   mean p 0.4499: markers   774732 observed +0.012 formula +0.010
+   squared error against the best constant falls 98.3 pct
+mortality: K=10 D=1846 markers 5575328, observed mean Z +0.1564, formula +0.1627
+   mean p 0.0141: markers     8819 observed +0.575 formula +0.612
+   mean p 0.0179: markers    87252 observed +0.506 formula +0.540
+   mean p 0.0250: markers   301775 observed +0.437 formula +0.453
+   mean p 0.0371: markers   408852 observed +0.354 formula +0.365
+   mean p 0.0546: markers   420678 observed +0.274 formula +0.292
+   mean p 0.0793: markers   494165 observed +0.232 formula +0.232
+   mean p 0.1167: markers   610176 observed +0.164 formula +0.178
+   mean p 0.1740: markers   783219 observed +0.116 formula +0.128
+   mean p 0.2538: markers   843068 observed +0.089 formula +0.084
+   mean p 0.3492: markers   836157 observed +0.052 formula +0.047
+   mean p 0.4499: markers   781167 observed +0.008 formula +0.015
+   squared error against the best constant falls 99.3 pct

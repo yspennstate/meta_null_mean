@@ -1,0 +1,6 @@
+SCORE event fraction 0.25 gamma 0.1824: predicted mean +0.0044
+   measured mean +0.0048 (0.0022) sd 1.0019; events per replicate 1500.0 (model 1500), information 268.9 (model 270.0)
+SCORE event fraction 0.6 gamma 0.5123: predicted mean +0.0080
+   measured mean +0.0106 (0.0022) sd 0.9992; events per replicate 3600.0 (model 3600), information 644.0 (model 648.0)
+SCORE event fraction 0.9 gamma 0.8889: predicted mean +0.0114
+   measured mean +0.0121 (0.0022) sd 0.9990; events per replicate 5399.9 (model 5400), information 961.1 (model 972.0)
