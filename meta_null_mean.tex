@@ -1,0 +1,512 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The null mean of inverse-variance weighted meta-analysis statistics and its dependence on heterogeneity},
+  pdfauthor={Yitzchak Shmalo}
+}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Zivw}{Z_{\mathrm{IVW}}}
+\newcommand{\Zsc}{Z_{\mathrm{sc}}}
+
+\title{The null mean of inverse-variance weighted meta-analysis statistics and its dependence on heterogeneity}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Genome-wide meta-analyses weight cohort estimates by their inverse estimated variances. For binary and time-to-event traits estimate and variance are correlated, so the combined statistic can have a non-zero mean under no effect. We show that to first order it exceeds the stratified score statistic by $rQ/(2\sqrt S)$. Here $Q$ is Cochran's heterogeneity statistic, $S$ the total information and $r$ a skewness constant shared by the cohorts, close to $1-2p$ for Cox regression on an allele of frequency $p$. The mean of the score statistic does not depend on $Q$, so that of the weighted statistic rises linearly in $Q$. Simulations agree. In public Parkinson's disease results on motor progression and mortality the mean $Z$ over variants in all cohorts is $0.119$ and $0.156$, against $0.109$ and $0.160$ from the heterogeneity term. Correcting each of six published lead variants by its own $Q$ takes three, all rare, below genome-wide significance, only an indication at such frequencies.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Fixed-effect meta-analysis of a genome-wide association study combines per-cohort estimates $\hat\beta_i$ with weights $1/\mathrm{SE}_i^2$, for instance with the program METAL~\cite{Willer10}. Its usual justification treats the standard errors as known. They are estimated from the same data as the effects, and when the two are correlated the weighted average is biased. This is documented for binary outcomes~\cite{Chang01,Bakbergenuly20}, for random-effects weighting~\cite{Shuster10} and for small samples~\cite{Lin18}. The same correlation, between a log odds ratio and its standard error, makes Egger's regression test for funnel-plot asymmetry~\cite{Egger97} reject too often for binary outcomes, and modified tests have been proposed~\cite{Harbord06,Rucker08}. The effect of estimated standard errors on fixed-effect inference has been analysed under independence of the estimate and its standard error~\cite{DominguezIslas18}. For Cox models with few events per study, combining study estimates and standard errors is known to be biased~\cite{Schuemie22}. In genetics the calibration of meta-analysis for low-frequency variants has been studied mainly by simulation~\cite{Ma13}, and saddlepoint methods correct the tails of score statistics~\cite{Dey17,Dey19,Bi20}. Meta-analysis of summary statistics and analysis of pooled individual data are equivalent to first order~\cite{LinZeng10}; the effect studied here is of the next order, $n^{-1/2}$ in the sample size.
+
+We give an explicit first-order description of this effect, both on average and variant by variant. The variant-by-variant form involves only quantities that a meta-analysis output already contains, the heterogeneity statistic and the standard error, and the allele frequency. It leads to a sharp consequence that can be tested on published results: the mean of $\Zivw$ rises linearly with Cochran's $Q$~\cite{Cochran54}, while the mean of the score statistic does not move. The effect is largest for rare variants, unbalanced designs and many cohorts, and it has a fixed sign, so that a list of associations of rare alleles leans towards one direction of effect.
+
+Section~\ref{sec:setting} states the results, which are proved in Appendix~\ref{sec:proofs}. Section~\ref{sec:models} computes the constants for logistic and Cox regression. Section~\ref{sec:sim} reports simulations, Section~\ref{sec:data} applies the formulas to public data, Section~\ref{sec:discussion} discusses limitations and remedies, and Section~\ref{sec:open} lists questions that remain open. The symbols are listed, with links, in the table of notation at the end (page~\pageref*{sec:notation}).
+
+\section{Setting and results}\label{sec:setting}
+
+There are $K$ \leavevmode\phantomsection\label{nt:K}independent cohorts and a scalar effect $\beta$, \leavevmode\phantomsection\label{nt:beta}and there is no effect: $\beta=0$. For cohort $i$ let $\ell_i(\beta)$ \leavevmode\phantomsection\label{nt:l}be the log-likelihood, the profile log-likelihood or the log partial likelihood, and put
+\[
+U_i=\ell_i'(0),\qquad J_i(\beta)=-\ell_i''(\beta),\qquad J_i=J_i(0),\qquad H_i=-\ell_i'''(0).
+\]
+\leavevmode\phantomsection\label{nt:U}The cohort estimate $\hat\beta_i$ \leavevmode\phantomsection\label{nt:bhat}maximises $\ell_i$, its estimated information is $J_i^*=J_i(\hat\beta_i)$ \leavevmode\phantomsection\label{nt:Jstar}and its standard error $\mathrm{SE}_i=(J_i^*)^{-1/2}$. The inverse-variance weighted estimate and statistic are
+\[
+\bar\beta=\frac{\sum_iJ_i^*\hat\beta_i}{\sum_iJ_i^*},\qquad \Zivw=\bar\beta\Bigl(\sum_iJ_i^*\Bigr)^{1/2}=\frac{\sum_iJ_i^*\hat\beta_i}{(\sum_iJ_i^*)^{1/2}},
+\]
+\leavevmode\phantomsection\label{nt:Z}the stratified score statistic is $\Zsc=\sum_iU_i/(\sum_iJ_i)^{1/2}$, and Cochran's statistic is $Q=\sum_iJ_i^*(\hat\beta_i-\bar\beta)^2$. \leavevmode\phantomsection\label{nt:Q}
+
+Let $n$ \leavevmode\phantomsection\label{nt:n}be the total sample size and
+\leavevmode\phantomsection\label{nt:std}\[
+I_i=\E J_i,\qquad a_i=\E H_i,\qquad c_i=\Cov(U_i,J_i).
+\]
+\leavevmode\phantomsection\label{nt:I}We assume the usual regularity for likelihood expansions. The number $K$ is fixed and each $I_i$ grows proportionally to the total sample size $n\to\infty$. The score has $\E U_i=0$, $\Var U_i=I_i$ and third cumulant $\kappa_3(U_i)=a_i+3c_i$. \leavevmode\phantomsection\label{nt:kap}The pair $(U_i,J_i-I_i)/\sqrt n$ is asymptotically normal, $H_i-a_i=O_p(\sqrt n)$, and the fourth derivative of $\ell_i$ is $O_p(n)$ near $0$. We also assume that $\hat\beta_i$ is consistent and that a second-order Edgeworth expansion holds for the expectations below. All error terms of the form $o(n^{-1/2})$ refer to this regime. For a log-likelihood the identity $\kappa_3(U_i)=a_i+3c_i$ is Bartlett's third identity~\cite{Bartlett53,CoxSnell68}. By the mean of a statistic we mean the mean of the first two terms of its stochastic expansion, of orders $1$ and $n^{-1/2}$, computed with the Edgeworth approximation.
+
+Write
+\[
+S=\sum_iI_i,\qquad w_i=\frac{I_i}{S},\qquad s_i=\frac{a_i}{I_i},\qquad u_i=\frac{U_i}{\sqrt{I_i}},\qquad T=\sum_i\sqrt{w_i}\,u_i,\qquad v_i=u_i-\sqrt{w_i}\,T .
+\]
+\leavevmode\phantomsection\label{nt:S}Note that $T=\sum_iU_i/\sqrt S$. When all $s_i$ are equal we write $r$ for the common value. \leavevmode\phantomsection\label{nt:r}
+
+\begin{proposition}\label{prop:mean}
+Under the assumptions above,
+\begin{equation}\label{eq:mean}
+\E\Zsc=-\frac{\sum_ic_i}{2S^{3/2}}+o(n^{-1/2}),\qquad
+\E\Zivw=\frac{1}{2\sqrt S}\sum_i\Bigl(s_i-\frac{a_i+c_i}{S}\Bigr)+o(n^{-1/2}).
+\end{equation}
+If $s_i=r$ and $c_i=0$ for all $i$, then $\E\Zivw=r(K-1)/(2\sqrt S)+o(n^{-1/2})$.
+\end{proposition}
+
+To see the size, take $K=10$, $r=0.96$ and $S=72$, which is $2p(1-p)$ times the $1846$ deaths of the mortality study in Section~\ref{sec:data} for an allele of frequency $p=0.02$. The term $r(K-1)/(2\sqrt S)$ is then $0.51$: half a standard error with no effect at all.
+
+\begin{theorem}\label{thm:path}
+\begin{equation}\label{eq:path}
+\Zivw-\Zsc=\frac{1}{2\sqrt S}\sum_is_iu_iv_i+O_p(n^{-1}).
+\end{equation}
+If $s_i=r$ for all $i$, then $\Zivw-\Zsc=rQ/(2\sqrt S)+O_p(n^{-1})$, and $\sqrt S$ may be replaced by $1/\mathrm{SE}(\bar\beta)=(\sum_iJ_i^*)^{1/2}$.
+\end{theorem}
+
+The last replacement is harmless for a single variant, but not in a regression across variants on $rQ\,\mathrm{SE}(\bar\beta)/2$, because $\mathrm{SE}(\bar\beta)$ is correlated with the statistic. In the Cox model of Section~\ref{sec:models}, with large risk sets, $J_i^*-I_i$ equals $r\sqrt{I_i}\,(1-\gamma_i)\,u_i$ plus a term uncorrelated with $u_i$, to leading order. With a common $\gamma$, a regression of $\Zsc$ on $rQ\,\mathrm{SE}(\bar\beta)/2$ across variants with the same $p$, $K$ and $S$ therefore has slope $-(1-\gamma)/2$ to first order, not $0$, and that of $\Zivw$ has slope $(1+\gamma)/2$, not $1$. Logistic regression is the case $\gamma=0$. A test of Theorem~\ref{thm:cond} by regression needs a value of $S$ that does not come from the variant's own standard error.
+
+\begin{theorem}\label{thm:cond}
+Let $m=K-1\ge1$, and let $g$ be bounded with two bounded derivatives. Then, with $\chi$ \leavevmode\phantomsection\label{nt:chi}a chi-square variable with $m$ degrees of freedom,
+\begin{align}
+\E\bigl[\Zsc\,g(Q)\bigr]&=-\frac{\sum_ic_i}{2S^{3/2}}\,\E g(\chi)+o(n^{-1/2}),\label{eq:csc}\\
+\E\bigl[\Zivw\,g(Q)\bigr]&=\E\Bigl[\Bigl(-\frac{\sum_ic_i}{2S^{3/2}}+\frac{\chi}{m}\,\frac{\sum_is_i(1-w_i)}{2\sqrt S}\Bigr)g(\chi)\Bigr]+o(n^{-1/2}).\label{eq:civw}
+\end{align}
+\end{theorem}
+
+In words, to this order the conditional mean of $\Zsc$ given $Q$ does not depend on $Q$, and that of $\Zivw$ is affine in $Q$; when $s_i=r$ it equals $-\sum_ic_i/(2S^{3/2})+rQ/(2\sqrt S)$. Averaging over $Q$, whose limiting mean is $m$, returns Proposition~\ref{prop:mean}. A filter on heterogeneity, which some studies apply, changes the distribution of $Q$ among the variants kept and therefore their mean $\Zivw$. Informally it leaves the conditional means unchanged; an indicator is not among the functions $g$ of Theorem~\ref{thm:cond}.
+
+The reason can be seen with a rare allele. A cohort in which carriers have more events than expected has a positive estimate, and it also has a larger estimated information, so it receives more weight. A cohort with fewer carrier events has a negative estimate and receives less weight. The weighted average is therefore pushed upward. The push is larger when the cohort estimates lie further apart, which is what $Q$ measures.
+
+\section{Logistic and Cox regression}\label{sec:models}
+
+Let $x$ \leavevmode\phantomsection\label{nt:x}be the number of copies of an allele of frequency $p$, \leavevmode\phantomsection\label{nt:p}with cumulants $\kappa_2$ and $\kappa_3$. \leavevmode\phantomsection\label{nt:kk}Under Hardy--Weinberg equilibrium $x$ is binomial with two trials, $\kappa_2=2p(1-p)$, $\kappa_3=2p(1-p)(1-2p)$ and $\kappa_3/\kappa_2=1-2p$.
+
+\paragraph{Logistic regression with an intercept.} Let $\ell_i$ be the profile log-likelihood of the slope in a cohort of size $n_i$ with case probability $f$. \leavevmode\phantomsection\label{nt:f}Then $1/\mathrm{SE}_i^2=J_i(\hat\beta_i)$, so the setting of Section~\ref{sec:setting} applies. Conditionally on the genotypes, $U_i=\sum_ky_k(x_k-\bar x)$, \leavevmode\phantomsection\label{nt:y}where $y_k$ is the case indicator, and $J_i=\bar y(1-\bar y)\sum_k(x_k-\bar x)^2$. A direct computation shows $\Cov(U_i,J_i)=0$ exactly, so $c_i=0$, and $a_i=\kappa_3(U_i)$ to leading order. Hence $I_i\simeq n_if(1-f)\kappa_2$, \leavevmode\phantomsection\label{nt:sim}$s_i\simeq(1-2f)\kappa_3/\kappa_2=(1-2f)(1-2p)=r$, and by Proposition~\ref{prop:mean}
+\[
+\E\Zsc\simeq0,\qquad\E\Zivw\simeq\frac{(1-2f)(1-2p)(K-1)}{2\sqrt S}.
+\]
+
+\paragraph{Cox regression.} In one cohort let the pairs of observation time and event indicator be independent of the genotypes, without ties. Let $R_t$ \leavevmode\phantomsection\label{nt:R}be the size of the risk set at the $t$-th event, $V_t$ \leavevmode\phantomsection\label{nt:V}the variance of $x$ over that risk set with divisor $R_t$, and $\hat A_t=\sum_{s<t}1/R_s$ \leavevmode\phantomsection\label{nt:A}the Nelson--Aalen estimate of the cumulative hazard just before the event.
+
+\begin{lemma}\label{lem:cox}
+For the log partial likelihood at $\beta=0$, with sums over events,
+\begin{gather*}
+I=\kappa_2\,\E\sum_t\Bigl(1-\frac1{R_t}\Bigr),\qquad a=\kappa_3\,\E\sum_t\Bigl(1-\frac1{R_t}\Bigr)\Bigl(1-\frac2{R_t}\Bigr),\\
+c=-\kappa_3\,\E\sum_t\Bigl(1-\frac1{R_t}\Bigr)\hat A_t,\qquad\kappa_3(U)=a+3c .
+\end{gather*}
+\end{lemma}
+
+For large risk sets the lemma gives $s=a/I\simeq\kappa_3/\kappa_2=r$ and $c/I\simeq-r\gamma$, where
+\[
+\gamma=\frac{\E\sum_t(1-1/R_t)\hat A_t}{\E\sum_t(1-1/R_t)}
+\]
+\leavevmode\phantomsection\label{nt:gam}is the average cumulative hazard at the observed events. It tends to $0$ when events are rare and to $1$ when all individuals are followed to the event. For exponential lifetimes of unit rate and censoring uniform on $(0,\tau)$, \leavevmode\phantomsection\label{nt:tau}$\gamma=\int_0^\tau th(t)\,dt/\int_0^\tau h(t)\,dt$ with $h(t)=e^{-t}(1-t/\tau)$. With stratification by cohort and $\bar\gamma=\sum_iw_i\gamma_i$, \leavevmode\phantomsection\label{nt:gb}Proposition~\ref{prop:mean} reads
+\begin{equation}\label{eq:cox}
+\E\Zsc\simeq\frac{r\bar\gamma}{2\sqrt S},\qquad\E\Zivw\simeq\frac{r(K-1+\bar\gamma)}{2\sqrt S},\qquad r=1-2p .
+\end{equation}
+The information-weighted statistic $\sum_i\sqrt{I_i/S}\,\hat\beta_i\sqrt{J_i^*}$ averages the cohort Wald statistics, each of mean $r\gamma_i/(2\sqrt{I_i})$, and therefore has mean $r\sum_i\gamma_i/(2\sqrt S)$. This is small when events are rare, but equals the mean of $\Zivw$ when every individual has the event. The sample-size scheme of METAL~\cite{Willer10} takes weights $\sqrt{n_i}$, which are the same when event fractions agree across cohorts.
+
+\section{Simulations}\label{sec:sim}
+
+No effect is simulated anywhere. Random seeds are fixed in the programs. A cohort in which the estimate does not exist is left out of that replicate. For Cox regression, lifetimes are exponential with censoring uniform on an interval chosen to give the stated event fraction. Table~\ref{tab:mean} compares the simulated mean of $\Zivw-\Zsc$ with $r(K-1)/(2\sqrt S)$. The agreement is close except where events are very few relative to the allele frequency; there, at $p=0.02$ with $750$ events in five cohorts, the simulated mean exceeds the formula by about $6$ per cent with equal cohorts and $9$ per cent with unequal ones.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Model and design & & $K$ & formula & simulated & (s.e.)\\
+\midrule
+Logistic, $p=0.05$, cohorts of $2000$ to $4000$ & $f=0.5$ & 5 & $0.000$ & $0.000$ & $(0.000)$\\
+ & $f=0.2$ & 5 & $0.088$ & $0.089$ & $(0.000)$\\
+ & $f=0.05$ & 5 & $0.171$ & $0.174$ & $(0.000)$\\
+ & $f=0.8$ & 5 & $-0.088$ & $-0.089$ & $(0.000)$\\
+ & $f=0.1$ & 10 & $0.248$ & $0.251$ & $(0.000)$\\
+\midrule
+Cox, $p=0.1$, cohorts of $600$ & events $0.25$ & 5 & $0.138$ & $0.138$ & $(0.001)$\\
+ & events $0.6$ & 5 & $0.089$ & $0.088$ & $(0.001)$\\
+ & events $0.9$ & 5 & $0.073$ & $0.071$ & $(0.001)$\\
+\midrule
+Cox, events $0.25$, $p=0.02$ & $750$ events & 2 & $0.089$ & $0.093$ & $(0.002)$\\
+ & $750$ events & 5 & $0.354$ & $0.374$ & $(0.003)$\\
+ & $1500$ events & 10 & $0.563$ & $0.588$ & $(0.003)$\\
+Cox, events $0.25$, $p=0.3$ & $750$ events & 5 & $0.045$ & $0.045$ & $(0.000)$\\
+\bottomrule
+\end{tabular}
+\caption{Mean of $\Zivw-\Zsc$ under no effect. Logistic designs have $400{,}000$ replicates, Cox designs $8000$.}\label{tab:mean}
+\end{table}
+
+For the Cox score statistic itself, \eqref{eq:cox} predicts a small positive mean. With ten cohorts of $600$, $p=0.1$, event fractions $0.25$, $0.6$ and $0.9$ and $200{,}000$ replicates, the predicted means are $0.0044$, $0.0080$ and $0.0114$, and the simulated means are $0.0048$, $0.0106$ and $0.0121$, each with standard error $0.0022$.
+
+Figure~\ref{fig:mean}, right, shows the same comparison for all designs at once.
+
+Theorem~\ref{thm:path} holds replicate by replicate. Table~\ref{tab:path} compares $\Zivw-\Zsc$ with $(1-2p)Q/(2\sqrt{\sum_iJ_i^*})$ over $8000$ replicates of Cox designs with event fraction $0.25$.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Design & r.m.s. difference & r.m.s. remainder & correlation & slope\\
+\midrule
+five cohorts of $600$, $p=0.1$ & $0.167$ & $0.016$ & $0.986$ & $1.00$\\
+ten cohorts of $600$, $p=0.1$ & $0.243$ & $0.019$ & $0.984$ & $1.01$\\
+five cohorts of $2400$, $p=0.1$ & $0.084$ & $0.004$ & $0.997$ & $1.00$\\
+five cohorts of $600$, $p=0.02$ & $0.468$ & $0.148$ & $0.866$ & $1.08$\\
+\bottomrule
+\end{tabular}
+\caption{Variant-by-variant accuracy. The difference is $\Zivw-\Zsc$; the remainder is what is left after subtracting the predicted term.}\label{tab:path}
+\end{table}
+
+Figure~\ref{fig:cond}, top row, shows the conditional means of Theorem~\ref{thm:cond}. The logistic design has five cohorts of $2000$, $f=p=0.1$ and $10^6$ replicates; the Cox design has ten cohorts of $600$, $p=0.1$, event fraction $0.6$ and $10^5$ replicates. The fitted slopes of the means on $rQ/(2\sqrt S)$ are $1.07$ and $0.91$ for $\Zivw$ (standard errors $0.01$ and $0.05$; predicted $1$) and $0.04$ and $-0.07$ for $\Zsc$ (standard errors $0.01$ and $0.05$; predicted $0$). In the logistic design the departures from the predicted slopes, $0.07$ and $0.04$, are several standard errors; the formulas are of first order.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_conditional.pdf}
+\caption{Top: simulated means of $\Zivw$ and of the score statistic by decile of $Q$ under no effect, with $95$ per cent intervals; lines are the first-order formulas. Bottom: the public Parkinson's disease data; observed mean of the reported statistic $Z$ (Section~\ref{sec:data}) and mean predicted term in groups of variants cut at the quartiles and the $90$th percentile of $Q$.}\label{fig:cond}
+\end{figure}
+
+\section{A study of Parkinson's disease progression}\label{sec:data}
+
+Tan et al.~\cite{Tan24} studied mortality in ten cohorts with $1846$ deaths and motor progression in five cohorts with $753$ events, using Cox models in each cohort and inverse-variance meta-analysis with METAL. Variants with heterogeneity $p$-value below $0.05$ were removed. The summary statistics are public~\cite{TanData}; they give for each variant the allele frequency, the effect and its standard error, the heterogeneity statistic \leavevmode\phantomsection\label{nt:Isq}$I^2$ and its $p$-value, and the total sample size. Here and below \leavevmode\phantomsection\label{nt:Zrep}$Z=\bar\beta/\mathrm{SE}(\bar\beta)$ is the reported statistic of a variant, oriented to the minor allele.
+
+The total sample size determines which cohorts carry a variant, hence $K$ and the number $D$ \leavevmode\phantomsection\label{nt:D}of events, and variants for which it does not are left out. The heterogeneity $p$-value then determines $Q$. As a check, $\max\{0,1-(K-1)/Q\}$ computed from this $Q$ agrees with the reported $I^2$ to within half a percentage point for every variant with $K\ge2$. For the information we take $S=2p(1-p)D/k^2$, where the scale $k$, \leavevmode\phantomsection\label{nt:k}between $1.01$ and $1.06$, is the median of $\mathrm{SE}\sqrt{2p(1-p)D}$ over variants with $p\ge0.05$ carried by the same cohorts. Nothing in $S$ is fitted to the values of $Z$. This avoids putting the variant's own standard error, which is correlated with its $Z$, on both sides of the comparison. The predicted term is $x=(1-2p)Q/(2\sqrt S)$, \leavevmode\phantomsection\label{nt:xp}and by Theorem~\ref{thm:cond} the mean of $Z$ given $Q$ should be $x$ plus the small term $r\bar\gamma/(2\sqrt S)$ of \eqref{eq:cox}. The study does not report $\bar\gamma$. It had $753$ events among $3331$ participants for motor progression and $1846$ deaths among $5744$ for mortality. For exponential lifetimes with uniform censoring and these event fractions $\bar\gamma$ would be $0.16$ and $0.24$, and the term would average about $0.005$ and $0.004$.
+
+\paragraph{Frequency.} Before using $Q$ at all, one may compare the mean of $Z$ with the average formula $(1-2p)(K-1)/(2\sqrt{2p(1-p)D})$, which involves only $K$, $D$ and $p$. Table~\ref{tab:maf} does this for the variants carried by all cohorts. This formula ignores the heterogeneity filter, which lowers the mean of $Q$ by about $10$ per cent for five cohorts and $6$ per cent for ten, and the factor $k$, which raises it. With classes weighted by their number of variants, it accounts for $98$ and $99$ per cent of the variation of the class means. The largest gap is in the rarest class for motor progression, $0.512$ against $0.432$.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{motor, $K=5$} & \multicolumn{2}{c}{mortality, $K=10$}\\
+mean $p$ & observed & formula & observed & formula\\
+\midrule
+0.014 & 0.512 & 0.432 & 0.575 & 0.612\\
+0.018 & 0.393 & 0.379 & 0.506 & 0.540\\
+0.025 & 0.324 & 0.317 & 0.437 & 0.453\\
+0.037 & 0.267 & 0.254 & 0.354 & 0.365\\
+0.055 & 0.188 & 0.203 & 0.274 & 0.292\\
+0.079 & 0.156 & 0.161 & 0.232 & 0.232\\
+0.117 & 0.112 & 0.124 & 0.164 & 0.178\\
+0.174 & 0.073 & 0.089 & 0.116 & 0.128\\
+0.254 & 0.046 & 0.059 & 0.089 & 0.084\\
+0.349 & 0.046 & 0.033 & 0.052 & 0.047\\
+0.450 & 0.012 & 0.010 & 0.008 & 0.015\\
+\midrule
+all & 0.119 & 0.121 & 0.156 & 0.163\\
+\bottomrule
+\end{tabular}
+\caption{Mean $Z$ by frequency class over $5{,}701{,}745$ (motor) and $5{,}575{,}328$ (mortality) variants. Neighbouring variants are correlated through linkage disequilibrium, so the number of independent observations is much smaller.}\label{tab:maf}
+\end{table}
+
+Figure~\ref{fig:mean}, left, plots the two comparisons.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_mean.pdf}
+\caption{Left: mean $Z$ by minor-allele frequency in the public data (points) and the average formula (lines). Right: simulated mean of $\Zivw-\Zsc$ against $r(K-1)/(2\sqrt S)$ for every simulation design; the line is equality.}\label{fig:mean}
+\end{figure}
+
+The same direction appears in the tails. Among variants carried by all cohorts with frequency between $0.01$ and $0.05$, $14{,}621$ have $Z>2.576$ and $727$ have $Z<-2.576$ for mortality, and $15{,}578$ and $870$ for motor progression. Part of this asymmetry comes from the skewness of the statistic, which a shift of the mean does not describe.
+
+\paragraph{Heterogeneity.} Figure~\ref{fig:cond}, bottom row, groups the variants by $Q$. For variants carried by all cohorts the mean of $Z$ is $0.119$ for motor progression and $0.156$ for mortality and the mean of $x$ is $0.109$ and $0.160$. Table~\ref{tab:slope} gives the slope of $Z$ on $x$ after removing means within frequency classes, so that only the variation of $Q$ at a given frequency is used; the prediction is $1$.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{motor} & \multicolumn{2}{c}{mortality}\\
+$K$ & variants & slope & variants & slope\\
+\midrule
+2 & $108{,}749$ & 1.67 & $80{,}177$ & 1.05\\
+3 & $107{,}102$ & 1.34 & $104{,}704$ & 1.05\\
+4 & $434{,}481$ & 1.15 & $95{,}747$ & 0.89\\
+5 & $5{,}701{,}745$ & 1.00 & $78{,}227$ & 0.90\\
+6 & & & $188{,}949$ & 0.73\\
+7 & & & $112{,}971$ & 0.86\\
+8 & & & $140{,}873$ & 0.88\\
+9 & & & $374{,}581$ & 0.94\\
+10 & & & $5{,}575{,}328$ & 0.86\\
+\bottomrule
+\end{tabular}
+\caption{Slope of $Z$ on the predicted term within frequency classes, by the number of cohorts carrying the variant.}\label{tab:slope}
+\end{table}
+
+Pooled over $K$, the slope for mortality is $0.88$, with a standard error of $0.03$ from a jackknife over the chromosomes, and the mean of $Z-x$ is $-0.003$, with a standard error of $0.003$; subtracting the small term as estimated above would make it about $-0.007$. The level thus agrees with the formula to within about two standard errors, while the slope falls short of $1$ by about four. We do not know the reason. The variants carried by six cohorts are the clearest exception: their mean $Z$ is $0.106$ against a mean $x$ of $0.167$, and among those with $p\ge0.05$ the mean of $Z$ does not increase with $x$. Our expansion is of first order and assumes Hardy--Weinberg frequencies and no covariates, whereas the study adjusted for age at onset, sex and five principal components and analysed imputed genotypes.
+
+\paragraph{Lead variants.} Table~\ref{tab:lead} subtracts from the published variants, whose two-sided normal $p$-values are denoted \leavevmode\phantomsection\label{nt:P}$P$, the average term $(1-2p)(K-1)\mathrm{SE}/2$ and the variant's own term $(1-2p)Q\,\mathrm{SE}/2$. The latter approximates the stratified score statistic by Theorem~\ref{thm:path}.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}llrrrccc@{}}
+\toprule
+Variant & nearest gene & $p$ & $K$ & $Q$ & reported $P$ & less average & less own\\
+\midrule
+rs429358 & \emph{APOE} & 0.160 & 10 & 14.1 & $1.4\times10^{-10}$ & $3.5\times10^{-10}$ & $5.8\times10^{-10}$\\
+rs4726467 & \emph{TBXAS1} & 0.021 & 9 & 4.2 & $7.6\times10^{-10}$ & $1.1\times10^{-8}$ & $3.2\times10^{-9}$\\
+rs115217673 & \emph{MORN1} & 0.016 & 4 & 6.0 & $3.1\times10^{-9}$ & $1.4\times10^{-8}$ & $5.9\times10^{-8}$\\
+rs145274312 & \emph{ASNS} & 0.011 & 2 & 3.7 & $3.5\times10^{-9}$ & $8.9\times10^{-9}$ & $9.4\times10^{-8}$\\
+rs113120976 & \emph{PDE5A} & 0.013 & 2 & 0.4 & $6.9\times10^{-9}$ & $1.5\times10^{-8}$ & $9.4\times10^{-9}$\\
+rs141421624 & \emph{XPO1} & 0.017 & 5 & 6.6 & $3.1\times10^{-8}$ & $1.8\times10^{-7}$ & $5.4\times10^{-7}$\\
+\bottomrule
+\end{tabular}
+\caption{The two lead variants for mortality (first two rows) and the four for motor progression. Reported values are those of the public files.}\label{tab:lead}
+\end{table}
+
+With the variant's own term, the variants near \emph{MORN1}, \emph{ASNS} and \emph{XPO1} no longer reach $5\times10^{-8}$; with the average term only the one near \emph{XPO1} drops. This should be read with care. These alleles have frequencies between $1$ and $2$ per cent, where Table~\ref{tab:path} shows that the first-order term has a sizeable error, and the tail of the score statistic itself departs from the normal law. A stratified score or saddlepoint test on the individual data would settle the question; we do not have those data. The two mortality loci are not affected.
+
+\section{Discussion}\label{sec:discussion}
+
+The statistic that most genome-wide meta-analyses report can have a non-zero mean under no effect when the per-cohort estimate is correlated with its standard error. Its excess over the score statistic has mean $r(K-1)/(2\sqrt S)$, which for a fixed total number of events grows with the number of cohorts into which they are split, and which has the sign of $r$. Three remedies follow from the formulas. When individual data or cohort score statistics are available, the stratified score statistic has no contribution from the weighting; its remaining mean in the Cox model is that of \eqref{eq:cox}. When only cohort results are available, weighting by sample size removes the term in $K-1$ for logistic regression, and for Cox regression when events are rare. When only the meta-analysis output is available, $Z-rQ\,\mathrm{SE}/2$ approximates the score statistic.
+
+All statements here are of first order. They do not cover covariates, imputed dosages or departures from Hardy--Weinberg equilibrium, and they describe means, not tail probabilities, which also depend on the skewness of the statistic. They lose accuracy when the expected number of minor alleles among events in a cohort is small. The analysis of the public data is a comparison with summary statistics, not a reanalysis of the study, and it does not show that any reported association is false.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item In the mortality data the slope of $Z$ on the predicted term is below $1$, and the variants carried by six cohorts are far below the formula. Does the slope remain $1$ with covariates and imputed dosages? The proof of Lemma~\ref{lem:cox} uses independent, identically distributed allele counts, which covariates correlated with genotype and imputation both destroy.
+\item What is the term of order $n^{-1}$ in \eqref{eq:path}? It is not small for rare alleles (Table~\ref{tab:path}). The expansion \eqref{eq:exp} stops one order short of it, and its mean involves fourth cumulants.
+\item What is the conditional law of $\Zivw$ given $Q$ near a genome-wide threshold? The argument of Theorem~\ref{thm:cond} controls means through a second-order Edgeworth expansion, which is not accurate that far in the tail; a saddlepoint approximation for the pair $(\sum_iJ_i^*\hat\beta_i,\sum_iJ_i^*)$ would be needed.
+\item Random-effects weights $1/(\mathrm{SE}_i^2+\hat\tau^2)$ \leavevmode\phantomsection\label{nt:taus}depend on the data through an estimated between-cohort variance $\hat\tau^2$, a function of the spread of the estimates. What is the null mean of the resulting statistic? The identity of Theorem~\ref{thm:path} uses weights equal to the estimated informations.
+\item Does the mean of the score statistic remain free of $Q$ for a quantitative trait with skewed residuals analysed by least squares? The cancellation in the proof of Theorem~\ref{thm:cond} uses $\kappa_3(U_i)=a_i+3c_i$, which holds for likelihoods and for the Cox partial likelihood but not for a working Gaussian model.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Code and data availability}
+The data are the public summary statistics of~\cite{TanData}, distributed under CC BY 4.0. The programs that produce the simulations and the comparisons with the data accompany the paper at \url{https://github.com/yspennstate/meta_null_mean}. Math Brain is at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainPaper} and the Brain framework. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+That correlation between estimates and their estimated variances biases pooled estimates was known, in particular from Chang, Waternaux and Lipsitz~\cite{Chang01}, Bakbergenuly, Hoaglin and Kulinskaya~\cite{Bakbergenuly20} and, for Cox models, Schuemie, Chen, Madigan and Suchard~\cite{Schuemie22}. The first-order equivalence of meta-analysis and pooled analysis is due to Lin and Zeng~\cite{LinZeng10}, and the heterogeneity statistic to Cochran~\cite{Cochran54}. In an earlier study of the same public summary statistics, a Codex agent (OpenAI) produced an analysis that reported the excess of risk-increasing low-frequency alleles and the association of the mortality statistic with heterogeneity. It showed by simulation that the excess arises with inverse-variance weighting and is much smaller in a pooled stratified fit. It proposed, as a heuristic for rare variants of frequency $f$, the average shift
+\[
+\frac{(K-1)(1-2f)}{2\sqrt{2f(1-f)D}} ,
+\]
+and it compared this with the motor progression data. One Claude agent (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}) derived the general formulas and proved the statements above. It wrote the programs for this paper, ran its simulations and its analysis of the public data, and wrote the figures and the text. A second agent of the same model, which had not written the text, re-derived Proposition~\ref{prop:mean}, Theorems~\ref{thm:path} and~\ref{thm:cond} and Lemma~\ref{lem:cox} and compared the printed numbers with the program outputs. A third re-derived the theorems and the lemma by hand. The programs are written in Python. The theoretical statements are proved to first order in Appendix~\ref{sec:proofs}; the simulations and the comparisons with the data are numerical evidence. The work of both systems was done in December 2026. No interactive theorem prover was used. The bibliographic data of the journal references were compared with their Crossref records. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\appendix
+\makeatletter
+\def\@seccntformat#1{\ifnum\pdfstrcmp{#1}{section}=0 Appendix~\fi\csname the#1\endcsname\quad}
+\makeatother
+\section{Proofs}\label{sec:proofs}
+
+The score equation $\ell_i'(\hat\beta_i)=0$ gives $\hat\beta_i=U_i/J_i-H_iU_i^2/(2J_i^3)+O_p(n^{-3/2})$, and $J_i^*=J_i+H_i\hat\beta_i+O_p(1)$. Hence
+\begin{equation}\label{eq:exp}
+J_i^*\hat\beta_i=U_i+\frac{a_iU_i^2}{2I_i^2}+O_p(n^{-1/2}),\qquad J_i^*=J_i+\frac{a_iU_i}{I_i}+O_p(1).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:path}]
+By \eqref{eq:exp}, $\sum_iJ_i^*\hat\beta_i=\sqrt S\,T+\sum_is_iu_i^2/2+O_p(n^{-1/2})$ and $\sum_iJ_i^*=\sum_iJ_i+\sum_is_i\sqrt{I_i}\,u_i+O_p(1)$. Therefore
+\[
+\Zivw=\Zsc+\frac{\sum_is_iu_i^2}{2\sqrt S}-\frac{T\sum_is_i\sqrt{I_i}\,u_i}{2S}+O_p(n^{-1}),
+\]
+and \eqref{eq:path} follows from $\sqrt{I_i/S}=\sqrt{w_i}$. If $s_i=r$, then $\sum_iu_iv_i=\sum_iu_i^2-T^2$, and expanding the definition of $Q$ with \eqref{eq:exp} shows $Q=\sum_iu_i^2-T^2+O_p(n^{-1/2})$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:mean}]
+Expanding the denominator, $\Zsc=T+\Delta+O_p(n^{-1})$ with $\Delta=-T\sum_i(J_i-I_i)/(2S)$. \leavevmode\phantomsection\label{nt:Delta}Since $\E T=0$ and $T=\sum_iU_i/\sqrt S$, independence of the cohorts gives $\E\Delta=-\sum_ic_i/(2S^{3/2})$. In \eqref{eq:path}, $\E u_iv_i=1-w_i$. Finally $\sum_is_iw_i=\sum_ia_i/S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cond}]
+Let $u=(u_1,\dots,u_K)$ and let $Q_0=\sum_iu_i^2-T^2=|v|^2$. \leavevmode\phantomsection\label{nt:Qz}We show first that $\E[T\,g(Q)]=o(n^{-1/2})$. Write $Q=Q_0+Q_1+O_p(n^{-1})$ with $Q_1=O_p(n^{-1/2})$, so that $\E[Tg(Q)]=\E[Tg(Q_0)]+\E[Tg'(Q_0)Q_1]+o(n^{-1/2})$. The first term is computed with the Edgeworth density of $u$ and the second, which already carries a factor of order $n^{-1/2}$, with the Gaussian limit.
+
+Under the limit $u$ is standard normal in $\mathbb R^K$, $T$ is its component along the unit vector $(\sqrt{w_1},\dots,\sqrt{w_K})$ and $v$ its projection on the orthogonal complement, so $T$ and $v$ are independent. The Edgeworth density is $\varphi(u)\bigl(1+\sum_i\lambda_i\mathrm{He}_3(u_i)/6\bigr)$, where $\varphi$ is the standard normal density, $\mathrm{He}_3(x)=x^3-3x$ and $\lambda_i=\kappa_3(U_i)/I_i^{3/2}$. \leavevmode\phantomsection\label{nt:lam}Under $\varphi$, $\E Tg(Q_0)=0$, and integrating by parts in $T$,
+\[
+\E\bigl[T\,\mathrm{He}_3(\sqrt{w_i}\,T+v_i)\,\big|\,v\bigr]=3\sqrt{w_i}\,\bigl(v_i^2-(1-w_i)\bigr).
+\]
+The variable $v_i$ is the component of $v$ along a fixed vector of squared length $1-w_i$, and the law of $v$ is invariant under rotations of the $m$-dimensional complement, so $\E[g(Q_0)v_i^2]=(1-w_i)\E[g(Q_0)Q_0]/m$. Since $\lambda_i\sqrt{w_i}=(s_i+3c_i/I_i)/\sqrt S$,
+with the abbreviation $\Lambda$ defined here,
+\begin{equation}\label{eq:first}
+\E[Tg(Q_0)]=\frac{\Lambda}{2\sqrt S}\,\E\Bigl[g(\chi)\Bigl(\frac{\chi}{m}-1\Bigr)\Bigr]+o(n^{-1/2}),\qquad\Lambda=\sum_i(1-w_i)\Bigl(s_i+\frac{3c_i}{I_i}\Bigr).
+\end{equation}
+\leavevmode\phantomsection\label{nt:Lam}
+
+For the second term, decompose $J_i-I_i=(c_i/I_i)U_i+e_i$, \leavevmode\phantomsection\label{nt:e}where $e_i$ is uncorrelated with $U_i$ and hence independent of $u$ in the limit, and set $\Delta_i=J_i^*-I_i$. By \eqref{eq:exp},
+\[
+\Delta_i=\Bigl(\frac{c_i}{I_i}+s_i\Bigr)\sqrt{I_i}\,u_i+e_i+O_p(1).
+\]
+Now $Q=|z|^2-(\omega\cdot z)^2$ with $z_i=\sqrt{J_i^*}\,\hat\beta_i$ and $\omega_i=(J_i^*/\sum_jJ_j^*)^{1/2}$. \leavevmode\phantomsection\label{nt:z}From \eqref{eq:exp},
+\[
+z_i=u_i-\frac{c_iu_i^2}{2I_i^{3/2}}-\frac{u_ie_i}{2I_i}+O_p(n^{-1}),\qquad \omega_i=\sqrt{w_i}\Bigl(1+\frac{\Delta_i}{2I_i}-\frac{\sum_j\Delta_j}{2S}\Bigr)+O_p(n^{-1}).
+\]
+Expanding $Q$ and using $\sum_j\Delta_j/S=\sum_jw_j\Delta_j/I_j$ gives
+\[
+Q_1=2\sum_iv_i(z_i-u_i)-T\sum_i\frac{\sqrt{w_i}\,v_i\Delta_i}{I_i}
+=-\sum_i\frac{c_i}{I_i^{3/2}}v_iu_i^2-\frac{T}{\sqrt S}\sum_id_iv_iu_i+(\text{terms linear in }e),
+\]
+with $d_i=s_i+c_i/I_i$. \leavevmode\phantomsection\label{nt:d}The terms linear in $e$ have mean zero after multiplication by $Tg'(Q_0)$. Let $G=\E[g'(\chi)\chi]/m$. Using $\E[T^2]=1$, the independence of $T$ and $v$, and rotation invariance again,
+\[
+\E\bigl[Tg'(Q_0)v_iu_i^2\bigr]=2\sqrt{w_i}\,(1-w_i)\,G,\qquad\E\bigl[T^2g'(Q_0)v_iu_i\bigr]=(1-w_i)\,G .
+\]
+Adding the two sums gives $\E[Tg'(Q_0)Q_1]=-(\Lambda/\sqrt S)\,G+o(n^{-1/2})$. The chi-square identity $\E[\chi g'(\chi)]=\E[g(\chi)(\chi-m)/2]$ turns this into the negative of \eqref{eq:first}. Hence $\E[Tg(Q)]=o(n^{-1/2})$.
+
+The correction $\Delta$ is of order $n^{-1/2}$, so the Gaussian limit suffices for it. There $\E[Tu_i\mid Q_0]=\sqrt{w_i}$, and the terms in $e_i$ have mean zero, so
+\[
+\E[\Delta\,g(Q_0)]=-\frac{1}{2S}\sum_i\frac{c_i}{\sqrt{I_i}}\,\E[Tu_ig(Q_0)]=-\frac{\sum_ic_i}{2S^{3/2}}\,\E g(\chi),
+\]
+which proves \eqref{eq:csc}. For \eqref{eq:civw} we add \eqref{eq:path}. Replacing $g(Q)$ by $g(Q_0)$ there costs $O(n^{-1})$, and $\E[u_iv_i\mid v]=v_i^2$, so that $\E[u_iv_ig(Q_0)]=(1-w_i)\E[\chi g(\chi)]/m$.
+\end{proof}
+
+\begin{remark}
+For a log-likelihood without nuisance parameters \eqref{eq:csc} has a short explanation: $\E_0[g(Q)\sum_iU_i]$ is the derivative at $\beta=0$ of $\E_\beta g(Q)$ under a common effect $\beta$, and the law of $Q$ does not depend on the common effect in the limit.
+\end{remark}
+
+\begin{proof}[Proof of Lemma~\ref{lem:cox}]
+Given the genotypes, the failing individual at each event is uniform on the risk set, so $U=\sum_sM_s$ \leavevmode\phantomsection\label{nt:M}is a sum of martingale differences with $M_s=x_{(s)}-\bar x_s$, where $x_{(s)}$ is the genotype of the individual failing and $\bar x_s$ the risk-set mean. The conditional variance and third moment of $M_s$ are $V_s$ and the third central moment $W_s$ \leavevmode\phantomsection\label{nt:W}of the risk set, and $J=\sum_tV_t$, $H=\sum_tW_t$. The formulas for $I$ and $a$ follow from the expectations of sample moments. Expanding $\E U^3$, the only terms with non-zero mean are $\E M_s^3$ and $3\E M_sM_t^2=3\E M_sV_t$ for $s<t$. Since $V_t$ is determined before the $t$-th event, $\E[UJ]=\sum_{s<t}\E M_sV_t$. This gives $\kappa_3(U)=a+3c$.
+
+To compute $c$, condition on all times and event indicators; the risk sets \leavevmode\phantomsection\label{nt:At}$A_t$ and the failing individuals are then fixed, and the genotypes remain independent and identically distributed. Let $s<t$. The individual failing at $s$ is not in $A_t$, and $A_t\subset A_s$, so
+\[
+\E\bigl[(x_{(s)}-\bar x_s)V_t\bigr]=-\frac{R_t}{R_s}\Cov(\bar x_t,V_t)=-\frac{R_t}{R_s}\cdot\frac{\kappa_3}{R_t}\Bigl(1-\frac1{R_t}\Bigr)=-\frac{\kappa_3}{R_s}\Bigl(1-\frac1{R_t}\Bigr).
+\]
+Summing over $s<t$ gives the formula for $c$.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{Bakbergenuly20} I.~Bakbergenuly, D.~C.~Hoaglin and E.~Kulinskaya, Methods for estimating between-study variance and overall effect in meta-analysis of odds ratios, \emph{Res.\ Synth.\ Methods} \textbf{11} (2020), 426--442, doi:10.1002/jrsm.1404.
+
+\bibitem{Bartlett53} M.~S.~Bartlett, Approximate confidence intervals, \emph{Biometrika} \textbf{40} (1953), 12--19, doi:10.1093/biomet/40.1-2.12.
+
+\bibitem{Bi20} W.~Bi, L.~G.~Fritsche, B.~Mukherjee, S.~Kim and S.~Lee, A fast and accurate method for genome-wide time-to-event data analysis and its application to UK Biobank, \emph{Am.\ J.\ Hum.\ Genet.} \textbf{107} (2020), 222--233, doi:10.1016/j.ajhg.2020.06.003.
+
+\bibitem{Chang01} B.-H.~Chang, C.~Waternaux and S.~Lipsitz, Meta-analysis of binary data: which within study variance estimate to use?, \emph{Stat.\ Med.} \textbf{20} (2001), 1947--1956, doi:10.1002/sim.823.
+
+\bibitem{Cochran54} W.~G.~Cochran, The combination of estimates from different experiments, \emph{Biometrics} \textbf{10} (1954), 101--129, doi:10.2307/3001666.
+
+\bibitem{CoxSnell68} D.~R.~Cox and E.~J.~Snell, A general definition of residuals, \emph{J.\ R.\ Stat.\ Soc.\ Ser.\ B} \textbf{30} (1968), 248--265, doi:10.1111/j.2517-6161.1968.tb00724.x.
+
+\bibitem{Dey17} R.~Dey, E.~M.~Schmidt, G.~R.~Abecasis and S.~Lee, A fast and accurate algorithm to test for binary phenotypes and its application to PheWAS, \emph{Am.\ J.\ Hum.\ Genet.} \textbf{101} (2017), 37--49, doi:10.1016/j.ajhg.2017.05.014.
+
+\bibitem{Dey19} R.~Dey, J.~B.~Nielsen, L.~G.~Fritsche, W.~Zhou, H.~Zhu, C.~J.~Willer and S.~Lee, Robust meta-analysis of biobank-based genome-wide association studies with unbalanced binary phenotypes, \emph{Genet.\ Epidemiol.} \textbf{43} (2019), 462--476, doi:10.1002/gepi.22197.
+
+\bibitem{DominguezIslas18} C.~Dom\'inguez Islas and K.~M.~Rice, Addressing the estimation of standard errors in fixed effects meta-analysis, \emph{Stat.\ Med.} \textbf{37} (2018), 1788--1809, doi:10.1002/sim.7625.
+
+\bibitem{Egger97} M.~Egger, G.~Davey~Smith, M.~Schneider and C.~Minder, Bias in meta-analysis detected by a simple, graphical test, \emph{BMJ} \textbf{315} (1997), 629--634, doi:10.1136/bmj.315.7109.629.
+
+\bibitem{Harbord06} R.~M.~Harbord, M.~Egger and J.~A.~C.~Sterne, A modified test for small-study effects in meta-analyses of controlled trials with binary endpoints, \emph{Stat.\ Med.} \textbf{25} (2006), 3443--3457, doi:10.1002/sim.2380.
+
+\bibitem{Lin18} L.~Lin, Bias caused by sampling error in meta-analysis with small sample sizes, \emph{PLoS ONE} \textbf{13} (2018), e0204056, doi:10.1371/journal.pone.0204056.
+
+\bibitem{LinZeng10} D.~Y.~Lin and D.~Zeng, On the relative efficiency of using summary statistics versus individual-level data in meta-analysis, \emph{Biometrika} \textbf{97} (2010), 321--332, doi:10.1093/biomet/asq006.
+
+\bibitem{Ma13} C.~Ma, T.~Blackwell, M.~Boehnke and L.~J.~Scott, Recommended joint and meta-analysis strategies for case-control association testing of single low-count variants, \emph{Genet.\ Epidemiol.} \textbf{37} (2013), 539--550, doi:10.1002/gepi.21742.
+
+\bibitem{Rucker08} G.~R\"ucker, G.~Schwarzer and J.~Carpenter, Arcsine test for publication bias in meta-analyses with binary outcomes, \emph{Stat.\ Med.} \textbf{27} (2008), 746--763, doi:10.1002/sim.2971.
+
+\bibitem{Schuemie22} M.~J.~Schuemie, Y.~Chen, D.~Madigan and M.~A.~Suchard, Combining Cox regressions across a heterogeneous distributed research network facing small and zero counts, \emph{Stat. Methods Med. Res.} \textbf{31} (2022), 438--450, doi:10.1177/09622802211060518.
+
+\bibitem{Shuster10} J.~J.~Shuster, Empirical vs natural weighting in random effects meta-analysis, \emph{Stat.\ Med.} \textbf{29} (2010), 1259--1265, doi:10.1002/sim.3607.
+
+\bibitem{Tan24} M.~M.~X.~Tan, M.~A.~Lawton, M.~I.~Pollard, E.~Brown, R.~Real, A.~M.~Carrasco, S.~Bekadar, E.~Jabbari, R.~H.~Reynolds, H.~Iwaki, C.~Blauwendraat, S.~Kanavou, L.~Hubbard, N.~Malek, K.~A.~Grosset, N.~Bajaj, R.~A.~Barker, D.~J.~Burn, C.~Bresner, T.~Foltynie, N.~W.~Wood, C.~H.~Williams-Gray, O.~A.~Andreassen, M.~Toft, A.~Elbaz, F.~Artaud, A.~Brice, J.-C.~Corvol, J.~Aasly, M.~J.~Farrer, M.~A.~Nalls, A.~B.~Singleton, N.~M.~Williams, Y.~Ben-Shlomo, J.~Hardy, M.~T.~M.~Hu, D.~G.~Grosset, M.~Shoai, L.~Pihlstrøm and H.~R.~Morris, Genome-wide determinants of mortality and motor progression in Parkinson's disease, \emph{npj Parkinsons Dis.} \textbf{10} (2024), 113, doi:10.1038/s41531-024-00729-8.
+
+\bibitem{TanData} M.~Tan and H.~Morris, \emph{Genome-wide determinants of mortality and clinical progression in Parkinson's disease: summary statistics}, data set, 2022, doi:10.5281/zenodo.8017385.
+
+\bibitem{Willer10} C.~J.~Willer, Y.~Li and G.~R.~Abecasis, METAL: fast and efficient meta-analysis of genomewide association scans, \emph{Bioinformatics} \textbf{26} (2010), 2190--2191, doi:10.1093/bioinformatics/btq340.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method and worked examples}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026, \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+\phantomsection\label{sec:notation}
+For each symbol the table links to its section and to the place where it is introduced. A letter with two meanings has both stated.
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.50\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.105\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$K$; $i$, $j$ & Number of cohorts; cohort indices & \mbox{\hyperref[sec:setting]{\S\ref*{sec:setting}}} & \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}}\\
+$\beta$ & Common effect; zero under the null hypothesis & \mbox{\hyperref[sec:setting]{\S\ref*{sec:setting}}} & \mbox{\hyperref[nt:beta]{p.~\pageref*{nt:beta}}}\\
+$\ell_i$ & Log-likelihood, profile or partial log-likelihood of cohort $i$ & \mbox{\hyperref[sec:setting]{\S\ref*{sec:setting}}} & \mbox{\hyperref[nt:l]{p.~\pageref*{nt:l}}}\\
+$U_i$, $J_i(\beta)$, $J_i$, $H_i$ & Score, observed information and third derivative (with sign changed) at zero; $J$, $H$ without index in one cohort & \mbox{\hyperref[sec:setting]{\S\ref*{sec:setting}}} & \mbox{\hyperref[nt:U]{p.~\pageref*{nt:U}}}\\
+$\hat\beta_i$, $\bar\beta$ & Cohort and combined estimates & \mbox{\hyperref[sec:setting]{\S\ref*{sec:setting}}} & \mbox{\hyperref[nt:bhat]{p.~\pageref*{nt:bhat}}}\\
+$J_i^*$, $\mathrm{SE}_i$, SE & Information at the estimate; standard error & \mbox{\hyperref[sec:setting]{\S\ref*{sec:setting}}} & \mbox{\hyperref[nt:Jstar]{p.~\pageref*{nt:Jstar}}}\\
+$\Zivw$, $\Zsc$ & Inverse-variance weighted and stratified score statistics & \mbox{\hyperref[sec:setting]{\S\ref*{sec:setting}}} & \mbox{\hyperref[nt:Z]{p.~\pageref*{nt:Z}}}\\
+$Z$ & Reported meta-analysis statistic of a variant & \mbox{\hyperref[sec:data]{\S\ref*{sec:data}}} & \mbox{\hyperref[nt:Zrep]{p.~\pageref*{nt:Zrep}}}\\
+$I^2$ & Heterogeneity statistic reported in the public files of the study & \mbox{\hyperref[sec:data]{\S\ref*{sec:data}}} & \mbox{\hyperref[nt:Isq]{p.~\pageref*{nt:Isq}}}\\
+$Q$ & Cochran's statistic & \mbox{\hyperref[sec:setting]{\S\ref*{sec:setting}}} & \mbox{\hyperref[nt:Q]{p.~\pageref*{nt:Q}}}\\
+$P$ & Two-sided normal $p$-value & \mbox{\hyperref[sec:data]{\S\ref*{sec:data}}} & \mbox{\hyperref[nt:P]{p.~\pageref*{nt:P}}}\\
+$n$ & Total sample size in the asymptotic statements & \mbox{\hyperref[sec:setting]{\S\ref*{sec:setting}}} & \mbox{\hyperref[nt:n]{p.~\pageref*{nt:n}}}\\
+$\E$, $\Var$, $\Cov$; $\E_0$, $\E_\beta$; $O$, $o$, $O_p$ & Expectation, variance and covariance; expectation with common effect zero or $\beta$; the usual order symbols as the total sample size $n$ grows & \mbox{\hyperref[sec:setting]{\S\ref*{sec:setting}}} & \mbox{\hyperref[nt:std]{p.~\pageref*{nt:std}}}\\
+$I_i$, $a_i$, $c_i$; $I$, $a$, $c$ & $\E J_i$, $\E H_i$, $\Cov(U_i,J_i)$; the same in one cohort & \mbox{\hyperref[sec:setting]{\S\ref*{sec:setting}}} & \mbox{\hyperref[nt:I]{p.~\pageref*{nt:I}}}\\
+$\kappa_3(\cdot)$ & Third cumulant of a random variable & \mbox{\hyperref[sec:setting]{\S\ref*{sec:setting}}} & \mbox{\hyperref[nt:kap]{p.~\pageref*{nt:kap}}}\\
+$S$, $w_i$, $s_i$, $u_i$, $T$, $v_i$; $v$, $u$ & Total information; information share; $a_i/I_i$; standardised score; pooled score; deviation; the vectors & \mbox{\hyperref[sec:setting]{\S\ref*{sec:setting}}} & \mbox{\hyperref[nt:S]{p.~\pageref*{nt:S}}}\\
+$r$ & Common value of $s_i$ & \mbox{\hyperref[sec:setting]{\S\ref*{sec:setting}}} & \mbox{\hyperref[nt:r]{p.~\pageref*{nt:r}}}\\
+$m$, $g$, $\chi$ & $K-1$; test function; chi-square variable with $m$ degrees of freedom & \mbox{\hyperref[sec:setting]{\S\ref*{sec:setting}}} & \mbox{\hyperref[nt:chi]{p.~\pageref*{nt:chi}}}\\
+$\Delta$, $\Delta_i$ & Correction to the score statistic; $J_i^*-I_i$ & \mbox{\hyperref[sec:proofs]{\S\ref*{sec:proofs}}} & \mbox{\hyperref[nt:Delta]{p.~\pageref*{nt:Delta}}}\\
+$Q_0$, $Q_1$ & Leading term and first correction of $Q$ & \mbox{\hyperref[sec:proofs]{\S\ref*{sec:proofs}}} & \mbox{\hyperref[nt:Qz]{p.~\pageref*{nt:Qz}}}\\
+$\lambda_i$, $\varphi$, $\mathrm{He}_3$ & Skewness of $u_i$; normal density; Hermite polynomial & \mbox{\hyperref[sec:proofs]{\S\ref*{sec:proofs}}} & \mbox{\hyperref[nt:lam]{p.~\pageref*{nt:lam}}}\\
+$\Lambda$ & The weighted sum $\sum_i(1-w_i)(s_i+3c_i/I_i)$ & \mbox{\hyperref[sec:proofs]{\S\ref*{sec:proofs}}} & \mbox{\hyperref[nt:Lam]{p.~\pageref*{nt:Lam}}}\\
+$e_i$, $e$ & Part of $J_i-I_i$ uncorrelated with $U_i$ (not the constant in $e^{-t}$) & \mbox{\hyperref[sec:proofs]{\S\ref*{sec:proofs}}} & \mbox{\hyperref[nt:e]{p.~\pageref*{nt:e}}}\\
+$z_i$, $\omega_i$, $z$, $\omega$ & $\sqrt{J_i^*}\,\hat\beta_i$; square-root weights; the vectors & \mbox{\hyperref[sec:proofs]{\S\ref*{sec:proofs}}} & \mbox{\hyperref[nt:z]{p.~\pageref*{nt:z}}}\\
+$d_i$, $G$ & Shift coefficient and normalized derivative mean, $s_i+c_i/I_i$; $\E[g'(\chi)\chi]/m$ & \mbox{\hyperref[sec:proofs]{\S\ref*{sec:proofs}}} & \mbox{\hyperref[nt:d]{p.~\pageref*{nt:d}}}\\
+$x$, $x_k$, $\bar x$ & Allele count, of individual $k$, and mean (in Section~\ref{sec:data}, $x$ is the predicted term of the last row) & \mbox{\hyperref[sec:models]{\S\ref*{sec:models}}} & \mbox{\hyperref[nt:x]{p.~\pageref*{nt:x}}}\\
+$p$ & Allele frequency (minor allele in the data) & \mbox{\hyperref[sec:models]{\S\ref*{sec:models}}} & \mbox{\hyperref[nt:p]{p.~\pageref*{nt:p}}}\\
+$\kappa_2$, $\kappa_3$ & Second and third cumulants of the allele count & \mbox{\hyperref[sec:models]{\S\ref*{sec:models}}} & \mbox{\hyperref[nt:kk]{p.~\pageref*{nt:kk}}}\\
+$n_i$, $f$ & Cohort size and case probability in logistic regression & \mbox{\hyperref[sec:models]{\S\ref*{sec:models}}} & \mbox{\hyperref[nt:f]{p.~\pageref*{nt:f}}}\\
+$y_k$, $\bar y$ & Case indicator and its mean & \mbox{\hyperref[sec:models]{\S\ref*{sec:models}}} & \mbox{\hyperref[nt:y]{p.~\pageref*{nt:y}}}\\
+$\simeq$ & Equality to leading order & \mbox{\hyperref[sec:models]{\S\ref*{sec:models}}} & \mbox{\hyperref[nt:sim]{p.~\pageref*{nt:sim}}}\\
+$R_t$, $R_s$; $s$, $t$ & Size of a risk set; event indices (in $h(t)$ and the integrals, $t$ is time) & \mbox{\hyperref[sec:models]{\S\ref*{sec:models}}} & \mbox{\hyperref[nt:R]{p.~\pageref*{nt:R}}}\\
+$V_t$ & Variance of the allele count over a risk set & \mbox{\hyperref[sec:models]{\S\ref*{sec:models}}} & \mbox{\hyperref[nt:V]{p.~\pageref*{nt:V}}}\\
+$W_s$ & Third central moment over a risk set & \mbox{\hyperref[sec:proofs]{\S\ref*{sec:proofs}}} & \mbox{\hyperref[nt:W]{p.~\pageref*{nt:W}}}\\
+$\hat A_t$ & Nelson--Aalen cumulative hazard before event $t$ & \mbox{\hyperref[sec:models]{\S\ref*{sec:models}}} & \mbox{\hyperref[nt:A]{p.~\pageref*{nt:A}}}\\
+$M_s$; $x_{(s)}$, $\bar x_s$ & Score contribution of event $s$; allele count of the individual failing, and risk-set mean & \mbox{\hyperref[sec:proofs]{\S\ref*{sec:proofs}}} & \mbox{\hyperref[nt:M]{p.~\pageref*{nt:M}}}\\
+$A_t$, $A_s$ & Members of a risk set & \mbox{\hyperref[sec:proofs]{\S\ref*{sec:proofs}}} & \mbox{\hyperref[nt:At]{p.~\pageref*{nt:At}}}\\
+$\gamma$, $\gamma_i$ & Average cumulative hazard at observed events & \mbox{\hyperref[sec:models]{\S\ref*{sec:models}}} & \mbox{\hyperref[nt:gam]{p.~\pageref*{nt:gam}}}\\
+$\tau$, $h$ & Upper end of the censoring interval; density of event times up to a constant & \mbox{\hyperref[sec:models]{\S\ref*{sec:models}}} & \mbox{\hyperref[nt:tau]{p.~\pageref*{nt:tau}}}\\
+$\bar\gamma$ & Information-weighted average of $\gamma_i$ & \mbox{\hyperref[sec:models]{\S\ref*{sec:models}}} & \mbox{\hyperref[nt:gb]{p.~\pageref*{nt:gb}}}\\
+$\hat\tau^2$ & Estimated between-cohort variance in a random-effects analysis (unrelated to the censoring bound $\tau$) & \mbox{\hyperref[sec:open]{\S\ref*{sec:open}}} & \mbox{\hyperref[nt:taus]{p.~\pageref*{nt:taus}}}\\
+$D$ & Number of events in the cohorts carrying a variant & \mbox{\hyperref[sec:data]{\S\ref*{sec:data}}} & \mbox{\hyperref[nt:D]{p.~\pageref*{nt:D}}}\\
+$k$ & Scale of the standard errors (in Section~\ref{sec:models}, $k$ indexes individuals) & \mbox{\hyperref[sec:data]{\S\ref*{sec:data}}} & \mbox{\hyperref[nt:k]{p.~\pageref*{nt:k}}}\\
+$x$ (data) & Predicted gap between the two statistics, $(1-2p)Q/(2\sqrt S)$ & \mbox{\hyperref[sec:data]{\S\ref*{sec:data}}} & \mbox{\hyperref[nt:xp]{p.~\pageref*{nt:xp}}}\\
+\end{longtable}
+\endgroup
+
+\end{document}
